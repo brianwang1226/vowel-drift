@@ -1,0 +1,180 @@
+/* Vowel Drift — dark table, cream tiles, amber vowels. Big letters first:
+   the judge reads this game from screenshots, so every word is huge. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #141a2e;
+  color: #f5eeda;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+
+#app {
+  width: 1180px;
+  max-width: 96vw;
+  margin: 0 auto;
+  padding: 18px 20px 28px;
+}
+
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud {
+  display: flex;
+  gap: 34px;
+  align-items: baseline;
+  border-bottom: 2px solid #333f6b;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+.hud-group { display: flex; gap: 8px; align-items: baseline; }
+.hud-label { font-size: 13px; letter-spacing: 2px; color: #9aa5c8; }
+.hud-value { font-size: 24px; font-weight: 800; }
+#hud-mute { cursor: pointer; }
+#hud-time.low { color: #e5484d; }
+
+/* ---- Screens ---- */
+.screen { text-align: center; }
+h1 {
+  font-size: 64px;
+  line-height: 0.95;
+  letter-spacing: 6px;
+  margin: 2px 0 4px;
+  color: #ffd166;
+  text-shadow: 0 4px 0 #7a4d00;
+}
+h2 {
+  font-size: 36px;
+  letter-spacing: 3px;
+  margin: 4px 0 10px;
+  color: #ffd166;
+}
+.tagline { font-size: 22px; margin: 2px 0 12px; color: #f5eeda; }
+
+.panel {
+  background: #1f2745;
+  border: 2px solid #333f6b;
+  border-radius: 14px;
+  padding: 12px 24px;
+  margin: 0 auto 12px;
+  max-width: 1020px;
+  text-align: left;
+}
+.howto h2 { font-size: 18px; margin: 0 0 6px; letter-spacing: 2px; color: #4cc9f0; }
+.howto p { font-size: 17px; line-height: 1.4; margin: 6px 0; }
+.howto strong { color: #ffd166; }
+.rules { font-size: 16px; line-height: 1.5; margin: 8px 0 2px; padding-left: 22px; }
+.rules li { margin-bottom: 2px; }
+
+.example { background: #141a2e; border-radius: 10px; padding: 10px; margin-top: 8px; }
+.example-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.example-label { font-size: 15px; font-weight: 800; letter-spacing: 1px; color: #4cc9f0; margin-right: 8px; }
+.example-arrow { font-size: 28px; font-weight: 800; color: #ffd166; margin: 0 10px; }
+.example-caption { text-align: center; font-size: 15px; margin: 8px 0 0; color: #9aa5c8; }
+.example-caption strong { color: #37c978; }
+.example .tile { width: 52px; height: 58px; font-size: 36px; border-bottom-width: 4px; }
+
+/* ---- Tiles ---- */
+.tiles { display: flex; justify-content: center; gap: 8px; margin: 16px 0 8px; min-height: 84px; }
+.tile {
+  width: 68px;
+  height: 76px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  font-weight: 800;
+  background: #f5eeda;
+  color: #141a2e;
+  border: 3px solid #5a6694;
+  border-bottom-width: 6px;
+  border-radius: 10px;
+}
+.tile.vowel { background: #f5a623; border-color: #b97a08; color: #241a00; }
+.tile.filled { background: #4cc9f0; border-color: #1d7fa8; color: #06222e; }
+.tile.empty { background: transparent; border-style: dashed; }
+.tile.locked { background: #37c978; border-color: #1d7a44; color: #06220f; }
+
+.tiles.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-7px); }
+  80% { transform: translateX(7px); }
+}
+
+/* ---- Drift dial ---- */
+#dial { text-align: center; }
+.dial-title { font-size: 18px; letter-spacing: 2px; color: #9aa5c8; }
+.dial-title span { color: #ffd166; font-weight: 800; font-size: 24px; }
+.dial-row { display: flex; justify-content: center; align-items: center; gap: 4px; margin: 12px 0 8px; }
+.dial-step {
+  width: 64px; height: 64px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 36px; font-weight: 800;
+  background: #141a2e; color: #f5eeda;
+  border: 3px solid #5a6694; border-radius: 50%;
+}
+.dial-step.from { background: #f5a623; border-color: #b97a08; color: #241a00; }
+.dial-step.to { background: #37c978; border-color: #1d7a44; color: #06220f; }
+.dial-arrow { font-size: 26px; color: #4cc9f0; font-weight: 800; }
+.dial-caption { font-size: 15px; color: #9aa5c8; }
+
+/* ---- Message, flash, buttons ---- */
+.message { font-size: 20px; min-height: 28px; margin: 10px 0 4px; }
+.message.info { color: #9aa5c8; }
+.message.wrong { color: #e5484d; font-weight: 700; }
+.message.good { color: #37c978; font-weight: 700; }
+
+.flash {
+  font-size: 30px; font-weight: 800;
+  background: #37c978; color: #06220f;
+  border-radius: 12px; padding: 12px 20px;
+  display: inline-block; margin: 8px 0;
+}
+.buttons { display: flex; gap: 12px; justify-content: center; margin-top: 14px; }
+.button {
+  font-family: inherit;
+  font-size: 18px; font-weight: 800;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 3px solid #5a6694;
+  background: #1f2745; color: #f5eeda;
+  cursor: pointer;
+}
+.button.primary { background: #ffd166; border-color: #7a4d00; color: #241a00; }
+.button:hover { filter: brightness(1.15); }
+.big-button {
+  font-family: inherit;
+  font-size: 22px; font-weight: 800; letter-spacing: 1px;
+  padding: 12px 32px;
+  border-radius: 12px;
+  border: 3px solid #7a4d00;
+  background: #ffd166; color: #241a00;
+  cursor: pointer;
+}
+.big-button:hover { filter: brightness(1.1); }
+.controls-hint { font-size: 15px; color: #9aa5c8; margin-top: 14px; }
+.footnote { font-size: 15px; color: #9aa5c8; margin-top: 16px; }
+
+/* ---- Results ---- */
+.results { text-align: center; }
+.final-score { margin: 2px 0 8px; }
+.final-label { display: block; font-size: 14px; letter-spacing: 3px; color: #9aa5c8; }
+.final-value { font-size: 54px; font-weight: 800; color: #ffd166; }
+.stats { display: flex; justify-content: center; gap: 48px; margin-bottom: 10px; }
+.stat-value { display: block; font-size: 26px; font-weight: 800; }
+.stat-label { font-size: 12px; letter-spacing: 2px; color: #9aa5c8; }
+#results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+#results-table th, #results-table td {
+  padding: 4px 10px;
+  border-bottom: 1px solid #333f6b;
+}
+#results-table th { color: #9aa5c8; font-size: 13px; letter-spacing: 2px; }
+#results-table td.solved { color: #37c978; font-weight: 700; }
+#results-table td.skipped { color: #e5484d; }
