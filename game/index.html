@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Drift — a word game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-group"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+    <div class="hud-group"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value">&times;0</span></div>
+    <div class="hud-group"><span class="hud-label">WORD</span><span id="hud-word" class="hud-value">1/10</span></div>
+    <div class="hud-group"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">2:00</span></div>
+    <div class="hud-group"><span class="hud-label">SOUND</span><span id="hud-mute" class="hud-value" title="Click to mute">ON</span></div>
+  </header>
+
+  <section id="screen-title" class="screen">
+    <h1>VOWEL<br>DRIFT</h1>
+    <p class="tagline">Every vowel slid one step. Slide them back.</p>
+    <div class="panel howto">
+      <h2>HOW TO PLAY</h2>
+      <p>Vowels drift along <strong>A &rarr; E &rarr; I &rarr; O &rarr; U &rarr; A</strong>.
+         Consonants never move. The dial shows today's drift &mdash; slide every
+         vowel back and type the real word.</p>
+      <div class="example">
+        <div class="example-row">
+          <span class="example-label">DRIFT +1</span>
+          <span class="tile">P</span><span class="tile">L</span><span class="tile vowel">E</span><span class="tile">N</span><span class="tile vowel">I</span><span class="tile">T</span>
+          <span class="example-arrow">&rarr;</span>
+          <span class="tile">P</span><span class="tile">L</span><span class="tile vowel">A</span><span class="tile">N</span><span class="tile vowel">E</span><span class="tile">T</span>
+        </div>
+        <p class="example-caption">PLENIT is really <strong>PLANET</strong> &mdash; A slid to E, E slid to I.</p>
+      </div>
+      <ul class="rules">
+        <li><strong>10 words</strong> against a <strong>120-second</strong> clock &mdash; each solve adds 4 seconds.</li>
+        <li>Longer words and bigger drifts as you go. Streaks pay: +5 per streak level.</li>
+        <li>Wrong guess costs 5 seconds. <strong>HINT</strong> gives the first letter (&minus;15 points). <strong>SKIP</strong> passes the word.</li>
+        <li>Type letters, <strong>Enter</strong> to submit, <strong>Esc</strong> pause. Click SUBMIT / HINT / SKIP with the mouse.</li>
+      </ul>
+    </div>
+    <button id="start-button" class="big-button">START &mdash; PRESS ENTER</button>
+    <p class="footnote">A word game people want to play: one twist, ten words, two minutes.</p>
+  </section>
+
+  <section id="screen-play" class="screen hidden">
+    <div id="dial" class="panel">
+      <div class="dial-title">TODAY'S DRIFT <span id="dial-value">+1</span></div>
+      <div id="dial-row" class="dial-row"></div>
+      <div class="dial-caption">A &rarr; E &rarr; I &rarr; O &rarr; U &rarr; A &mdash; every vowel slid this far</div>
+    </div>
+    <div id="drifted" class="tiles" aria-label="drifted word"></div>
+    <div id="guess" class="tiles guess" aria-label="your guess"></div>
+    <div id="message" class="message info">Type the real word, then press Enter.</div>
+    <div id="flash" class="flash hidden"></div>
+    <div class="buttons">
+      <button id="btn-submit" class="button primary">SUBMIT (Enter)</button>
+      <button id="btn-hint" class="button">HINT</button>
+      <button id="btn-skip" class="button">SKIP</button>
+    </div>
+    <p class="controls-hint">Type letters &middot; Backspace to fix &middot; Esc pause &middot; click SOUND to mute</p>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <h2 id="end-title">TIME'S UP!</h2>
+    <div class="panel results">
+      <div class="final-score"><span class="final-label">FINAL SCORE</span><span id="end-score" class="final-value">0</span></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-value" id="stat-solved">0/10</span><span class="stat-label">WORDS SOLVED</span></div>
+        <div class="stat"><span class="stat-value" id="stat-streak">&times;0</span><span class="stat-label">BEST STREAK</span></div>
+        <div class="stat"><span class="stat-value" id="stat-accuracy">100%</span><span class="stat-label">ACCURACY</span></div>
+      </div>
+      <table id="results-table">
+        <thead><tr><th>#</th><th>DRIFTED</th><th>REAL WORD</th><th>DRIFT</th><th>RESULT</th><th>PTS</th></tr></thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+    <button id="again-button" class="big-button">PLAY AGAIN &mdash; PRESS R</button>
+    <p class="footnote">Vowel Drift &mdash; every vowel slid one step. Slide them back.</p>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
